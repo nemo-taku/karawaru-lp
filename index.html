@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会議・資料作成・情報整理を、AIで“回る業務”に変える方法｜法人向け無料セミナー（株式会社カラワル）</title>
+<meta name="description" content="ChatGPT/Claude/Copilotでも使える、業務半自動化の設計原則（目的・入力・出力・人間確認の型）と部門PoC。会議・資料作成・情報整理を3つの実演でお伝えする法人向け無料オンラインセミナー。">
+<style>
+  :root{
+    --teal:#4CA198; --teal-d:#3b827a; --tealbg:#EAF5F3; --ink:#333; --muted:#666;
+    --line:#e4e4e4; --bgsub:#f6f8f8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Meiryo UI","Hiragino Kaku Gothic ProN","Segoe UI","Noto Sans JP",sans-serif;color:var(--ink);line-height:1.8;background:#fff;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+  h2{font-size:25px;color:var(--ink);border-left:6px solid var(--teal);padding-left:14px;margin:0 0 22px}
+  h3{font-size:18px;color:var(--teal-d);margin:22px 0 8px}
+  p{margin:10px 0}
+  a.btn{display:inline-block;background:var(--teal);color:#fff;font-weight:700;font-size:19px;
+    padding:16px 40px;border-radius:8px;text-decoration:none;box-shadow:0 4px 14px rgba(76,161,152,.35);transition:.2s}
+  a.btn:hover{background:var(--teal-d);transform:translateY(-1px)}
+  a.btn small{display:block;font-size:12px;font-weight:400;opacity:.9;margin-top:2px}
+  /* hero */
+  .hero{background:linear-gradient(135deg,#fff 0%,var(--tealbg) 100%);padding:54px 0 48px;text-align:center;border-bottom:1px solid var(--line)}
+  .badge{display:inline-block;background:var(--teal);color:#fff;font-size:13px;font-weight:700;padding:5px 16px;border-radius:20px;letter-spacing:.04em}
+  .hero h1{font-size:34px;line-height:1.45;margin:18px auto 14px;max-width:760px}
+  .hero h1 em{font-style:normal;color:var(--teal-d)}
+  .hero .sub{font-size:17px;color:var(--teal-d);font-weight:700;margin-bottom:18px}
+  .hero .lead{font-size:15.5px;color:var(--muted);max-width:680px;margin:0 auto 26px}
+  .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;font-size:14.5px;color:var(--ink);margin-bottom:28px}
+  .meta b{color:var(--teal-d)}
+  section{padding:46px 0;border-bottom:1px solid var(--line)}
+  section:nth-child(even){background:var(--bgsub)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+  ul.check{list-style:none}
+  ul.check li{padding:7px 0 7px 28px;position:relative}
+  ul.check li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+  ul.no li{padding:6px 0 6px 26px;position:relative;list-style:none;color:var(--muted)}
+  ul.no li::before{content:"—";position:absolute;left:0;color:#bbb}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+  th,td{border:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+  th{background:var(--teal);color:#fff;font-weight:700;white-space:nowrap}
+  tbody tr:nth-child(even){background:#fff}
+  section:nth-child(even) tbody tr:nth-child(even){background:var(--bgsub)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+  .note{font-size:13px;color:var(--muted)}
+  .cta-band{background:var(--teal);text-align:center;padding:42px 0}
+  .cta-band h2{color:#fff;border:none;padding:0;justify-content:center;font-size:23px;margin-bottom:18px}
+  .cta-band a.btn{background:#fff;color:var(--teal-d);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .cta-band a.btn:hover{background:#f0fbf9}
+  .faq dt{font-weight:700;margin-top:16px;color:var(--ink)}
+  .faq dt::before{content:"Q. ";color:var(--teal)}
+  .faq dd{margin:4px 0 0;color:#444}
+  .faq dd::before{content:"A. ";color:var(--muted);font-weight:700}
+  footer{background:#2c3a39;color:#cfd8d6;font-size:13px;padding:30px 0;text-align:center}
+  footer a{color:#9fded4}
+  .speaker{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+  .speaker .ph{width:96px;height:96px;border-radius:50%;background:var(--tealbg);display:flex;align-items:center;justify-content:center;color:var(--teal-d);font-weight:700;font-size:13px;flex:none;text-align:center;line-height:1.3}
+  @media(max-width:680px){.hero h1{font-size:26px}.grid{grid-template-columns:1fr}h2{font-size:21px}}
+  /* --- visual upgrades (v2) --- */
+  a.btn{background:#1F6F68;box-shadow:0 6px 18px rgba(31,111,104,.32)}
+  a.btn:hover{background:#15544F}
+  .hero{text-align:left}
+  .hero-inner{display:grid;grid-template-columns:minmax(0,1.25fr) 340px;gap:36px;align-items:center}
+  .hero .for-who{font-size:13px;color:var(--teal-d);font-weight:700;margin:0 0 6px}
+  .hero h1{max-width:none}
+  .hero-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 12px 32px rgba(36,64,62,.10)}
+  .hero-card .item{padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .hero-card .item:last-child{border-bottom:none}
+  .hero-card b{color:var(--teal-d)}
+  .sec-lead{color:var(--muted);font-size:14.5px;margin:-6px 0 16px}
+  .demo-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .demo-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+  .demo-card .num{color:var(--teal-d);font-weight:700;font-size:13px}
+  .demo-card h3{margin:6px 0 8px;color:var(--ink)}
+  .mobile-sticky-cta{display:none}
+  @media(max-width:760px){
+    .hero{text-align:center}
+    .hero-inner{grid-template-columns:1fr;gap:20px}
+    .hero-card{text-align:left}
+    .demo-cards{grid-template-columns:1fr}
+  }
+  @media(max-width:680px){
+    body{padding-bottom:74px}
+    section{padding:34px 0}
+    .mobile-sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:999;background:#fff;border-top:1px solid var(--line);padding:9px 14px;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+    .mobile-sticky-cta .btn{display:block;width:100%;text-align:center;padding:13px 16px;font-size:16px;border-radius:8px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="badge">法人向け・無料オンラインセミナー</span>
+      <p class="for-who">生成AIを入れたが、現場で活かしきれていない法人（推進・管理層）向け</p>
+      <h1>会議・資料作成・情報整理を、<br>AIで<em>“回る業務”</em>に変える方法</h1>
+      <div class="sub">ChatGPT / Claude / Copilot でも使える、業務半自動化の設計原則</div>
+      <p class="lead">「ChatGPTは入れたけれど、業務は変わっていない」——原因はツールではなく<b>“どの業務を、どこまでAIに任せ、どこを人が確認するか”の設計</b>です。会議・資料・情報整理を題材に、3つの実演でお伝えします。</p>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf5T0fHX3PjmmuH7rxaa5oeXEN4NHiHgh2lVYVvTF4nR7QOkQ/viewform" target="_blank" rel="noopener">無料で席を確保する<small>所要30秒・定員30名</small></a>
+    </div>
+    <div class="hero-card">
+      <div class="item">📅 <b>2026年7月15日（水）16:00–17:00</b></div>
+      <div class="item">💻 オンライン（Zoom）</div>
+      <div class="item">🎟 無料・定員30名</div>
+      <div class="item">👤 経営企画・管理部門・DX推進・情シス兼務 向け</div>
+      <div class="item">⏺ 録画配布なし（抜粋資料は後日配布）</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 開催概要 ===== -->
+<section><div class="wrap">
+  <h2>開催概要</h2>
+  <table>
+    <tr><th>名称</th><td>会議・資料作成・情報整理を、AIで“回る業務”に変える方法</td></tr>
+    <tr><th>日時</th><td>2026年7月15日（水）16:00–17:00（受付15:50〜）</td></tr>
+    <tr><th>形式</th><td>オンライン（Zoom）／ 顔出し不要・チャット質問可</td></tr>
+    <tr><th>参加費</th><td>無料</td></tr>
+    <tr><th>定員</th><td>30名（先着・法人の方を優先）</td></tr>
+    <tr><th>対象</th><td>事業会社の経営者・管理部門・営業企画・経営企画・DX推進・情シス兼務の方</td></tr>
+    <tr><th>主催</th><td>株式会社カラワル</td></tr>
+    <tr><th>備考</th><td>録画配布はありません。当日内容の抜粋版資料を後日お送りします。</td></tr>
+  </table>
+</div></section>
+
+<!-- ===== こんな方に ===== -->
+<section><div class="wrap">
+  <h2>こんな方におすすめ</h2>
+  <ul class="check grid">
+    <li>ChatGPT等を導入したが、現場の業務が思ったほど変わっていない</li>
+    <li>会議の議事録・ToDo整理・資料づくりに毎週かなりの時間がかかる</li>
+    <li>「AIで効率化」と言われても、どの業務から手を付ければいいか分からない</li>
+    <li>AIに任せる範囲と、人が確認する範囲の“型”を整理したい</li>
+    <li>まず一部門・一業務から小さく試したいが、進め方の地図がない</li>
+    <li>AIに社内資料やメールを扱わせる際のリスクと線引きを知りたい</li>
+  </ul>
+</div></section>
+
+<!-- ===== 扱う/扱わない ===== -->
+<section><div class="wrap">
+  <h2>本セミナーで扱うこと／扱わないこと</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>扱うこと</h3>
+      <ul class="check">
+        <li>なぜ「ChatGPTを入れた」だけでは変わらないのか</li>
+        <li>AI化しやすい業務の3条件</li>
+        <li>LLMで“型”を作り、必要に応じて自動化・連携</li>
+        <li>3つの実演（会議・資料・リサーチ）</li>
+        <li>AIに扱わせるリスクと人間確認</li>
+        <li>部門で小さく始めるPoCの進め方</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>扱わないこと</h3>
+      <ul class="no">
+        <li>特定ツールの操作マニュアル・設定手順の網羅</li>
+        <li>プロンプトの全文配布・テンプレート集の配布</li>
+        <li>システム構成・実装の詳細</li>
+        <li>各社固有のExcel・業務フローの個別最適化（→無料個別相談で診断）</li>
+        <li>最新AIモデルの技術比較などの技術論</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" style="margin-top:16px">このセミナーは、特定ツールの便利技を紹介する会ではありません。「どの業務を、どのツールで、どこまでAIに任せ、どこを人が確認するか」という<b>業務設計</b>の考え方を、3つの実演を通してお伝えします。派手な“全自動”ではなく、現場で続く“半自動化”を前提にしています。</p>
+</div></section>
+
+<!-- ===== デモ ===== -->
+<section><div class="wrap">
+  <h2>デモ内容（架空データで実演）</h2>
+  <p class="sec-lead">会議・資料・リサーチの3つを、同じ「型」で“人が確認できる形”に整える流れをお見せします。</p>
+  <div class="demo-cards">
+    <div class="demo-card"><div class="num">DEMO 01</div><h3>会議後処理</h3><p>会議メモ → 議事録・決定事項・ToDo（担当/期限）→ 関係者への共有文面まで。</p></div>
+    <div class="demo-card"><div class="num">DEMO 02</div><h3>資料 → 報告書ドラフト</h3><p>社内資料 → 論点・数字・次アクションを抽出 → 上長に回せる報告書ドラフトへ。</p></div>
+    <div class="demo-card"><div class="num">DEMO 03</div><h3>リサーチ → 意思決定メモ</h3><p>調査結果 → 評価軸を決めた比較表 → 結論＋根拠＋留意点の意思決定メモへ。</p></div>
+  </div>
+  <p class="note" style="margin-top:14px">※ デモは“どこまでをAIに任せ、どこを人が確認するか”を見ていただくためのものです。各社の実データ・固有フローへの当てはめは個別相談で扱います。</p>
+  <div style="text-align:center;margin-top:22px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf5T0fHX3PjmmuH7rxaa5oeXEN4NHiHgh2lVYVvTF4nR7QOkQ/viewform" target="_blank" rel="noopener">無料で席を確保する<small>所要30秒・定員30名</small></a></div>
+</div></section>
+
+<!-- ===== 登壇者 ===== -->
+<section><div class="wrap">
+  <h2>登壇者</h2>
+  <div class="speaker">
+    <img class="ph" src="speaker.jpg" alt="根本 卓 ｜ 株式会社カラワル 代表取締役 CEO" style="width:120px;height:120px;object-fit:cover">
+    <div>
+      <h3 style="margin-top:0">根本 卓 ｜ 株式会社カラワル 代表取締役 CEO</h3>
+      <p>戦略コンサルティングファーム／AIスタートアップ出身。大企業のDX・AI支援経験。エンジニアと連携し、事業会社の業務改善・生成AI活用・社内ナレッジ活用・AIエージェント開発などを支援。「ツール導入」ではなく「業務設計から始めるAI活用」を一貫して提唱し、中堅・大手から中小企業まで、部門単位の現実的な導入を支援している。</p>
+    </div>
+  </div>
+  <div class="demo-cards" style="margin-top:22px">
+    <div class="card"><h3 style="margin-top:0">業務設計</h3><p class="note">会議・資料・情報整理の“標準AI作業環境”を、目的・入力・出力・人間確認の型で設計。</p></div>
+    <div class="card"><h3 style="margin-top:0">部門PoC</h3><p class="note">1部門・1業務・2〜4週間で、「使ってよい条件」まで含めた運用ひな型を作る。</p></div>
+    <div class="card"><h3 style="margin-top:0">受託・実装</h3><p class="note">エンジニアと連携し、必要に応じてシステム化・自動化・連携まで実装。</p></div>
+  </div>
+</div></section>
+
+<!-- ===== 参加条件 ===== -->
+<section><div class="wrap">
+  <h2>参加条件・同業参加に関する注意</h2>
+  <ul class="check">
+    <li>本セミナーは、事業会社で自社・自部門の業務改善を検討されている方を対象としています。</li>
+  </ul>
+  <ul class="no">
+    <li>AIツール／生成AI研修／受託開発／AIコンサルティングを提供されている同業の方、情報収集のみ・採用/営業目的の方のご参加は、原則ご遠慮いただいております。</li>
+    <li>お申込み内容を確認のうえ、ご案内を見合わせる場合があります。あらかじめご了承ください。</li>
+    <li>法人メールアドレス・会社URLのご記入をお願いしています（フリーメールのみの場合、確認のご連絡をすることがあります）。</li>
+  </ul>
+</div></section>
+
+<!-- ===== 個別相談 ===== -->
+<section><div class="wrap">
+  <h2>個別相談のご案内（任意・無料）</h2>
+  <p>セミナーでは各社固有の業務には踏み込みません。「自社のどの業務がAI化に向くか」を具体的に知りたい方には、セミナー後に<b>30分の無料個別相談「部門AIミニ診断」（1業務・先着5社）</b>をご用意しています。事前アンケートでお選びいただいた業務を、その場で「LLM向き／自動化向き／個別開発向き」に切り分け、整理結果の<b>「まとめ1枚」をその場で作成</b>してお渡しします（清書PDFは翌営業日まで）。当日のアンケートからお申し込みいただけます。</p>
+  <div class="card" style="margin-top:16px;max-width:560px">
+    <div style="font-weight:700;color:var(--teal-d);margin-bottom:8px">「まとめ1枚」で返す内容（イメージ）</div>
+    <table>
+      <tr><th>対象業務</th><td>定例会議後のToDo整理</td></tr>
+      <tr><th>入力</th><td>会議メモ／録音の文字起こし</td></tr>
+      <tr><th>出力</th><td>議事録・ToDo・共有文面</td></tr>
+      <tr><th>向く手段</th><td>LLM＋一部自動化</td></tr>
+      <tr><th>人間確認</th><td>担当・期限・機密情報</td></tr>
+      <tr><th>次の一手</th><td>2週間のPoCで検証</td></tr>
+    </table>
+  </div>
+</div></section>
+
+<!-- ===== CTA ===== -->
+<div class="cta-band">
+  <div class="wrap">
+    <h2>席を確保する（無料・定員30名）</h2>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf5T0fHX3PjmmuH7rxaa5oeXEN4NHiHgh2lVYVvTF4nR7QOkQ/viewform" target="_blank" rel="noopener">無料で席を確保する<small>所要30秒・定員30名</small></a>
+  </div>
+</div>
+
+<!-- ===== FAQ ===== -->
+<section><div class="wrap">
+  <h2>よくあるご質問</h2>
+  <dl class="faq">
+    <dt>録画は後で見られますか？</dt><dd>録画配布は行っておりません。当日内容の抜粋版資料を、参加者の方へ後日お送りします。</dd>
+    <dt>顔出し・発言は必要ですか？</dt><dd>不要です。カメラオフでご参加いただけます。ご質問はチャットで承ります。</dd>
+    <dt>ツールを使った経験がなくても大丈夫ですか？</dt><dd>はい。操作講座ではなく、業務をどう設計するかが主題です。前提知識は不要です。</dd>
+    <dt>自社の具体的な業務について相談できますか？</dt><dd>セミナー内では各社固有の話は扱いませんが、希望者向けに後日30分の無料個別相談をご用意しています。</dd>
+    <dt>プロンプトやフローの配布はありますか？</dt><dd>プロンプト全文や実装の詳細は配布しておりません。考え方と進め方を持ち帰っていただく構成です。</dd>
+    <dt>同業でも参加できますか？</dt><dd>恐れ入りますが、同業の方のご参加は原則ご遠慮いただいております。</dd>
+    <dt>費用は本当に無料ですか？</dt><dd>無料です。後日、希望者へのみ個別相談・サービスのご案内をいたします。</dd>
+  </dl>
+</div></section>
+
+<!-- ===== 個人情報 ===== -->
+<section><div class="wrap">
+  <h2>個人情報の取り扱いについて</h2>
+  <p class="note">ご記入いただいた情報は、株式会社カラワルが以下の目的で利用します。①本セミナーの運営・ご連絡 ②セミナー資料・関連情報のご案内 ③個別相談・当社サービスのご案内。法令に基づく場合を除き、ご本人の同意なく第三者へ提供しません。利用停止・削除のご希望は、お問い合わせ窓口（info@karawaru.com）までご連絡ください。詳細は当社の<a href="privacy-policy.html">プライバシーポリシー</a>をご確認ください。</p>
+</div></section>
+
+<footer>
+  <div class="wrap">
+    <p>主催：株式会社カラワル ／ お問い合わせ：<a href="mailto:info@karawaru.com" style="color:inherit">info@karawaru.com</a></p>
+    <p style="margin-top:8px">© 2026 Karawaru Inc.</p>
+  </div>
+</footer>
+
+<div class="mobile-sticky-cta">
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf5T0fHX3PjmmuH7rxaa5oeXEN4NHiHgh2lVYVvTF4nR7QOkQ/viewform" target="_blank" rel="noopener">無料で席を確保する</a>
+</div>
+
+</body>
+</html>
